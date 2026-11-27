@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Ticket 4471 split analysis</title>
+</head>
+<body>
+  <h1>Ticket 4471 split analysis</h1>
+  <p>The merged ticket contains two separate root causes.</p>
+  <table border="1" cellpadding="6">
+    <tr><th>Cause</th><th>Reports</th><th>Description</th></tr>
+    <tr><td>parser</td><td>393</td><td>Day-first locales parsed as month-first.</td></tr>
+    <tr><td>hint</td><td>34</td><td>booking-v3 displays MM/DD/YYYY hints to day-first tenants.</td></tr>
+  </table>
+</body>
+</html>

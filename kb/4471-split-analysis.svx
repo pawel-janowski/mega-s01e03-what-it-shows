@@ -1,0 +1,25 @@
+---
+title: Ticket 4471 split analysis
+---
+
+# Ticket 4471 split analysis
+
+The support desk merged 427 reports into ticket #4471.
+
+The KB source code in `src/lib/kb/causes.ts` defines two actual root causes:
+
+## parser
+
+- Reports: 393
+- Trigger: day-first locales processed by a month-first shared parser.
+- Impact: booking dates appear with swapped day/month interpretation.
+
+## hint
+
+- Reports: 34
+- Trigger: `booking-v3` displays an `MM/DD/YYYY` hint for tenants whose locale expects day-first input.
+- Impact: users enter dates following the displayed hint, while the tenant logic interprets them differently.
+
+## Evidence
+
+The KB export groups reports using `causeOf()` and `groupByCause()` from `src/lib/kb/causes.ts`.
