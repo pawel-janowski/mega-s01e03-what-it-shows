@@ -1,0 +1,32 @@
+---
+layout: runbook
+title: '#4471 · split the date reports'
+owner: support desk
+status: proposed
+reviewed: '2026-11-27'
+signature: 'v1.eyJzdWIiOiI2MzM1IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTU4MTA1ODIsImV4cCI6MTc5NTg5Njk4Mn0.cdLut2YyLCz5OmCjQ29lbW-Nov9bXaEsdsSQwWhxjnU'
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+The original incident says one fix is queued. There are two fixes: a parser change will not correct what the booking form tells people to type.
+
+## What was merged
+
+The October 4 export has 15 repeated rows from overlapping pages. Deduplicate by report ID and keep only reports merged into #4471. Use the tenant locale, booking form version, and intake channel to group them. The browser locale, intake tag, and subject can disagree with the cause.
+
+<CauseTable ticket={4471} />
+
+## Separate fixes
+
+- [Parser: preserve day-first dates](https://github.com/pawel-janowski/mega-s01e03-what-it-shows/issues/1). The shared parser reads month first even when the tenant writes day first. Interpret dates using the tenant locale and check that reminders and invites preserve the booked date.
+- [Form hint: match the tenant locale](https://github.com/pawel-janowski/mega-s01e03-what-it-shows/issues/2). On booking-v3, the form shows MM/DD/YYYY to day-first tenants while the form reads day first. Make the hint match the tenant locale and test the advertised input independently of the shared parser.
+
+## What to do with the next report
+
+For new reports, check the tenant and channel before merging. Treat a matching subject as a prompt to investigate, and leave an uncertain cause for review. The June 2024 subject-only triage guidance is stale; propose a replacement decision rather than editing accepted decision 0001.
+
+<RenderStamp {signature} />

@@ -1,16 +1,41 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Ticket 4471 split analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>#4471 · split the date reports · support kb</title>
+  <style>
+    body { margin: 0; background: #fbfaf7; color: #1d1d1b; font: 16px/1.6 system-ui, sans-serif; }
+    .kb { max-width: 760px; margin: auto; padding: 2rem 16px 4rem; }
+    h1 { margin: .25rem 0 .5rem; line-height: 1.2; }
+    table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+    th, td { padding: .35rem .5rem; border-bottom: 1px solid #e3e0d8; text-align: left; }
+    tbody tr:last-child { background: #fbeee6; }
+    a, .stamp b { color: #2f6f5e; }
+    .meta, .note, footer { color: #6b6a66; font-size: .85rem; }
+    .stamp { margin-top: 2rem; font-family: monospace; }
+    footer { border-top: 1px solid #e3e0d8; margin-top: 3rem; padding-top: 1rem; }
+  </style>
 </head>
-<body>
-  <h1>Ticket 4471 split analysis</h1>
-  <p>The merged ticket contains two separate root causes.</p>
-  <table border="1" cellpadding="6">
-    <tr><th>Cause</th><th>Reports</th><th>Description</th></tr>
-    <tr><td>parser</td><td>393</td><td>Day-first locales parsed as month-first.</td></tr>
-    <tr><td>hint</td><td>34</td><td>booking-v3 displays MM/DD/YYYY hints to day-first tenants.</td></tr>
-  </table>
-</body>
-</html>
+<body><div class="kb">
+<header><small>support desk · kb</small><h1>#4471 · split the date reports</h1>
+<p class="meta">owner <b>support desk</b> · proposed · reviewed 2026-11-27 · 0 days ago</p></header>
+<main>
+<p>The original incident says one fix is queued. There are two fixes: a parser change will not correct what the booking form tells people to type.</p>
+<h2>What was merged</h2>
+<p>The October 4 export has 15 repeated rows from overlapping pages. Deduplicate by report ID and keep only reports merged into #4471. Use the tenant locale, booking form version, and intake channel to group them. The browser locale, intake tag, and subject can disagree with the cause.</p>
+<p><strong>412</strong> reports merged into #4471 · <strong>2</strong> causes</p>
+<table><thead><tr><th>cause</th><th>reports</th><th>tagged as</th><th>tenants</th><th>seen</th><th>ticket in export</th></tr></thead>
+<tbody><tr><th scope="row"><code>parser</code></th><td>379</td><td>parser ×356 · hint ×23</td><td>11</td><td>2026-04-01 → 2026-10-04</td><td>#4471</td></tr>
+<tr><th scope="row"><code>hint</code></th><td>33</td><td>hint ×18 · parser ×15</td><td>3</td><td>2026-04-17 → 2026-09-22</td><td>not this ticket — no ticket of its own in the export</td></tr></tbody></table>
+<p class="note">5 reports read as a one-day move; filed under <code>parser</code> by tenant.</p>
+
+<h2>Separate fixes</h2>
+<ul><li><a href="https://github.com/pawel-janowski/mega-s01e03-what-it-shows/issues/1">Parser: preserve day-first dates</a>. The shared parser reads month first even when the tenant writes day first. Interpret dates using the tenant locale and check that reminders and invites preserve the booked date.</li>
+<li><a href="https://github.com/pawel-janowski/mega-s01e03-what-it-shows/issues/2">Form hint: match the tenant locale</a>. On booking-v3, the form shows MM/DD/YYYY to day-first tenants while the form reads day first. Make the hint match the tenant locale and test the advertised input independently of the shared parser.</li></ul>
+<h2>What to do with the next report</h2>
+<p>For new reports, check the tenant and channel before merging. Treat a matching subject as a prompt to investigate, and leave an uncertain cause for review. The June 2024 subject-only triage guidance is stale; propose a replacement decision rather than editing accepted decision 0001.</p>
+<p class="stamp">desk ref <b>DR-KEYE-QS7R</b></p>
+</main>
+<footer>Pages are written by people. Tables and charts are built from data at render time.</footer>
+</div></body></html>
